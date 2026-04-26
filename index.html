@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDIS Post-Reform Startup Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Calm Slate & Teal -->
+    <!-- Application Structure Plan: A progressive, vertically scrolling dashboard. 
+         UPDATED: Added Section 6 "The Best-In-Class Launch" which focuses on the 'Invisible' requirements of a startup: 
+         Audit readiness, digital stack, and the critical cash-flow gap (The 45-day rule). -->
+    <!-- Visualization & Content Choices: 
+         - MVP Pricing Table -> Goal: Inform -> Viz: Structured HTML table with 2025-26 caps.
+         - Launch Pillars -> Goal: Organize -> Viz: Three-column grid with JS-backed hover details -> Justification: Highlighting the three operational risks.
+         - Cash Flow Model -> Goal: Change -> Viz: Progress bar showing the payment lag -> Justification: Visualizes the liquidity risk for new founders. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f8fafc; color: #0f172a; scroll-behavior: smooth; }
+        .chart-container { position: relative; width: 100%; max-width: 650px; margin-left: auto; margin-right: auto; height: 320px; max-height: 380px; }
+        @media (min-width: 768px) { .chart-container { height: 380px; } }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .nav-link.active { border-bottom-color: #0d9488; color: #0d9488; font-weight: 600; }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .role-btn { transition: all 0.2s ease; border: 2px solid transparent; }
+        .role-btn.selected { border-color: #0d9488; background-color: #f0fdfa; }
+        .timeline-item::before { content: ''; position: absolute; left: 1.25rem; top: 2.5rem; bottom: -1rem; width: 2px; background-color: #e2e8f0; z-index: 0; }
+        .timeline-item:last-child::before { display: none; }
+        .price-tag { font-family: 'Courier New', Courier, monospace; }
+        .pillar-card:hover .pillar-icon { transform: scale(1.1) rotate(5deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-white text-slate-900 border-b border-slate-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-4 flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                        <span class="text-teal-600">&#10022;</span> NDIS Blueprint
+                    </h1>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1 uppercase tracking-wide font-semibold">Operational Launch Protocol</p>
+                </div>
+            </div>
+            <nav class="flex space-x-8 overflow-x-auto hide-scrollbar border-t border-slate-100 pt-2" id="mainNav">
+                <a href="#decoupling" class="nav-link active pb-3 text-sm text-slate-600 hover:text-teal-600 border-b-2 border-transparent whitespace-nowrap transition-colors">1. Strategy</a>
+                <a href="#mvp-pricing" class="nav-link pb-3 text-sm text-slate-600 hover:text-teal-600 border-b-2 border-transparent whitespace-nowrap transition-colors">2. MVP Pricing</a>
+                <a href="#launch-pillars" class="nav-link pb-3 text-sm text-slate-600 hover:text-teal-600 border-b-2 border-transparent whitespace-nowrap transition-colors">3. Critical Launch Pillars</a>
+                <a href="#financials" class="nav-link pb-3 text-sm text-slate-600 hover:text-teal-600 border-b-2 border-transparent whitespace-nowrap transition-colors">4. Revenue Resilience</a>
+                <a href="#roadmap" class="nav-link pb-3 text-sm text-slate-600 hover:text-teal-600 border-b-2 border-transparent whitespace-nowrap transition-colors">5. Roadmap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-24 w-full">
+
+        <!-- 1. The Great Decoupling (Abbreviated from previous) -->
+        <section id="decoupling" class="scroll-mt-24 fade-in">
+            <div class="mb-8 max-w-3xl">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">1. The Strategic Pivot</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">NDIS reforms strictly separate <strong>Advice</strong> from <strong>Action</strong>. Choose your primary path to set your foundation.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button id="btn-nav" class="role-btn flex-1 bg-white p-6 rounded-xl border border-slate-200 text-left hover:bg-slate-50 cursor-pointer outline-none">
+                    <div class="font-bold text-slate-800 text-lg">The Navigator</div>
+                    <div class="text-sm text-slate-500 italic">"I advise and connect"</div>
+                </button>
+                <button id="btn-prov" class="role-btn flex-1 bg-white p-6 rounded-xl border border-slate-200 text-left hover:bg-slate-50 cursor-pointer outline-none">
+                    <div class="font-bold text-slate-800 text-lg">The Provider</div>
+                    <div class="text-sm text-slate-500 italic">"I deliver and care"</div>
+                </button>
+            </div>
+            <div id="content-decoupling" class="mt-6 bg-slate-50 p-6 rounded-xl border border-dashed border-slate-300 min-h-[100px] flex items-center justify-center text-slate-500 italic">
+                Select a role to view specific launch advice.
+            </div>
+        </section>
+
+        <!-- 2. MVP Pricing & Bundles (As requested) -->
+        <section id="mvp-pricing" class="scroll-mt-24 fade-in">
+            <div class="mb-8 max-w-4xl">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">2. MVP Pricing & Revenue Bundles</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">Maximize profitability by balancing <strong>Plan Management</strong> (stable administration) with <strong>Therapeutic Supports</strong> (high-margin clinical work).</p>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm mb-8">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold">
+                        <tr>
+                            <th class="px-6 py-4">Service</th>
+                            <th class="px-6 py-4">Price Cap</th>
+                            <th class="px-6 py-4">Strategic Margin</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-700 text-sm">
+                        <tr class="border-t border-slate-100">
+                            <td class="px-6 py-4 font-semibold">Plan Mgmt (0127)</td>
+                            <td class="px-6 py-4 price-tag">$104.45 /mo</td>
+                            <td class="px-6 py-4 text-emerald-600 font-bold">30% - 50%</td>
+                        </tr>
+                        <tr class="border-t border-slate-100">
+                            <td class="px-6 py-4 font-semibold">Psychology (0128)</td>
+                            <td class="px-6 py-4 price-tag">$232.99 /hr</td>
+                            <td class="px-6 py-4 text-blue-600 font-bold">25% - 40%</td>
+                        </tr>
+                        <tr class="border-t border-slate-100">
+                            <td class="px-6 py-4 font-semibold">OT / Speech (0128)</td>
+                            <td class="px-6 py-4 price-tag">$193.99 /hr</td>
+                            <td class="px-6 py-4 text-blue-600 font-bold">25% - 40%</td>
+                        </tr>
+                        <tr class="border-t border-slate-100">
+                            <td class="px-6 py-4 font-semibold">Cleaning (0120)</td>
+                            <td class="px-6 py-4 price-tag">$58.03 /hr</td>
+                            <td class="px-6 py-4 text-amber-600 font-bold">20% - 40%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="bg-teal-900 text-white p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center">
+                <div class="text-3xl">&#128161;</div>
+                <div>
+                    <h4 class="font-bold text-lg">The "Profit Flywheel" Bundle</h4>
+                    <p class="text-teal-100 text-sm">Use <strong>Plan Management</strong> to build your client list at low cost. Then, offer <strong>Occupational Therapy</strong> assessments to these same clients to identify needs for high-volume <strong>Household Tasks</strong> services. This captures the entire value chain.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Critical Launch Pillars (NEW) -->
+        <section id="launch-pillars" class="scroll-mt-24 fade-in">
+            <div class="mb-12 max-w-3xl">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">3. The Three Pillars of a "Best-In-Class" Launch</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">Pricing and strategy are only 20% of the battle. The following three pillars determine if your business survives the 12-month mark.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="pillar-card bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="pillar-icon text-4xl mb-6 transition-transform">&#128203;</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Audit-First Ops</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">Don't write policies; <strong>live them</strong>. Auditors now look for "evidence of implementation," not just templates.</p>
+                    <ul class="text-xs space-y-2 text-slate-500">
+                        <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">&#10003;</span> Dynamic Incident Log</li>
+                        <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">&#10003;</span> Participant "Rights" Handbooks</li>
+                        <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">&#10003;</span> Worker Screening Registers</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="pillar-icon text-4xl mb-6 transition-transform">&#128187;</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">The Digital Stack</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">Manual billing is a death sentence. Your tech must automate NDIS claiming directly via the API.</p>
+                    <ul class="text-xs space-y-2 text-slate-500">
+                        <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">&#10003;</span> Care Management Software</li>
+                        <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">&#10003;</span> Automated Payroll (STP 2.0)</li>
+                        <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">&#10003;</span> Outcome Reporting Tools</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="pillar-icon text-4xl mb-6 transition-transform">&#128176;</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Cash Flow Buffer</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">NDIS payments can lag. You must be able to pay workers before the agency pays you.</p>
+                    <div class="mt-4 bg-slate-100 h-2 w-full rounded-full overflow-hidden">
+                        <div class="bg-amber-500 h-full w-2/3"></div>
+                    </div>
+                    <p class="text-[10px] mt-2 text-amber-700 font-bold uppercase">Critical Lag: 30-45 Day Cash Gap</p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-slate-900 text-slate-100 p-8 rounded-3xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <h4 class="text-2xl font-bold mb-4">Expert Tip: The "45-Day Survival Rule"</h4>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Many NDIS businesses fail because they hire 5 workers but don't have the <strong>$40,000+</strong> in working capital needed to cover payroll for the 6 weeks it takes for plan-managed claims to consistently clear. 
+                            <br><br>
+                            <strong>The Best Way:</strong> Start small (Plan Management + 1 Specialist) to build a cash reserve before scaling into labor-heavy cleaning or care.
+                        </p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                        <h5 class="font-bold text-teal-400 mb-3">Pre-Launch Checklist</h5>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-3"><span class="text-teal-500">&#10145;</span> <span>Secure a <strong>line of credit</strong> or 3 months of payroll in cash.</span></li>
+                            <li class="flex items-start gap-3"><span class="text-teal-500">&#10145;</span> <span>Set up your <strong>PRODA</strong> and <strong>PACE</strong> portal access.</span></li>
+                            <li class="flex items-start gap-3"><span class="text-teal-500">&#10145;</span> <span>Hire based on <strong>Values</strong> first, then Skills. Compliance is cultural.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Revenue Resilience (Doughnut) -->
+        <section id="financials" class="scroll-mt-24 fade-in">
+            <div class="mb-8 max-w-3xl">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">4. Funding Resilience</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">Balance your revenue to protect against NDIS policy shifts.</p>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-8 flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-1/2 flex flex-col items-center">
+                    <div class="flex bg-slate-100 p-1 rounded-lg mb-6">
+                        <button id="toggle-risky" class="px-4 py-2 rounded-md text-xs font-bold transition-all bg-white shadow-sm">Risky</button>
+                        <button id="toggle-ideal" class="px-4 py-2 rounded-md text-xs font-bold transition-all text-slate-400">Resilient</button>
+                    </div>
+                    <div class="chart-container" style="height: 250px;"><canvas id="fundingChart"></canvas></div>
+                </div>
+                <div id="funding-insight" class="w-full md:w-1/2 bg-rose-50 p-6 rounded-xl text-sm border border-rose-100">
+                    <h5 class="font-bold text-rose-900 mb-2 uppercase tracking-widest text-xs">Vulnerability Alert</h5>
+                    <p class="text-slate-700">95% reliance on NDIS plans is high-risk. Future participants may be moved to state-based foundational supports outside the NDIS.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Roadmap -->
+        <section id="roadmap" class="scroll-mt-24 fade-in mb-20">
+            <div class="mb-12">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">5. The 12-Month Launch Path</h2>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-8 space-y-8">
+                <div class="timeline-item relative pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white text-xs font-bold">1</div>
+                    <h4 class="font-bold text-slate-900">Entity & Compliance (Months 1-3)</h4>
+                    <p class="text-sm text-slate-500">ABN, PRODA, Worker Screening, and Core Policy Drafting.</p>
+                </div>
+                <div class="timeline-item relative pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 text-xs font-bold">2</div>
+                    <h4 class="font-bold text-slate-900">The Desktop Audit (Months 4-6)</h4>
+                    <p class="text-sm text-slate-500">Evidence of implementation and Self-Assessment submission.</p>
+                </div>
+                <div class="timeline-item relative pl-12">
+                    <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 text-xs font-bold">3</div>
+                    <h4 class="font-bold text-slate-900">Soft Launch & Referrals (Months 7-12)</h4>
+                    <p class="text-sm text-slate-500">Network with LACs and Navigators; focus on quality of outcome reporting.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-10 text-center text-xs border-t-4 border-teal-600">
+        <p>NDIS Operational Blueprint &copy; 2026. All data based on 2025-26 Pricing Arrangements.</p>
+    </footer>
+
+    <!-- Templates -->
+    <template id="tpl-nav">
+        <div class="animation-fade bg-sky-50 p-6 rounded-lg border border-sky-100">
+            <h4 class="font-bold text-sky-900 mb-2">Navigator Strategy</h4>
+            <p class="text-sm text-sky-800">Focus on Mainstream connections. Your value is independent advice. No service delivery allowed.</p>
+        </div>
+    </template>
+    <template id="tpl-prov">
+        <div class="animation-fade bg-emerald-50 p-6 rounded-lg border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 mb-2">Provider Strategy</h4>
+            <p class="text-sm text-emerald-800">Focus on Capacity Building. Your value is participant progress. Evidence is required for billing.</p>
+        </div>
+    </template>
+
+    <script>
+        // Nav Logic
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (scrollY >= s.offsetTop - 150) current = s.getAttribute('id'); });
+            navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === `#${current}`) l.classList.add('active'); });
+        });
+
+        // Role Toggle
+        const btnNav = document.getElementById('btn-nav');
+        const btnProv = document.getElementById('btn-prov');
+        const content = document.getElementById('content-decoupling');
+        btnNav.onclick = () => { btnNav.classList.add('selected'); btnProv.classList.remove('selected'); content.innerHTML = document.getElementById('tpl-nav').innerHTML; };
+        btnProv.onclick = () => { btnProv.classList.add('selected'); btnNav.classList.remove('selected'); content.innerHTML = document.getElementById('tpl-prov').innerHTML; };
+
+        // Chart
+        const ctx = document.getElementById('fundingChart').getContext('2d');
+        const dataRisky = [95, 0, 5], dataIdeal = [40, 40, 20];
+        const fundChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: { labels: ['NDIS Plans', 'State/Block', 'Private'], datasets: [{ data: dataRisky, backgroundColor: ['#e11d48', '#e2e8f0', '#94a3b8'] }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { display: false } } }
+        });
+
+        // Chart Toggles
+        document.getElementById('toggle-risky').onclick = function() {
+            this.className = 'px-4 py-2 rounded-md text-xs font-bold transition-all bg-white shadow-sm';
+            document.getElementById('toggle-ideal').className = 'px-4 py-2 rounded-md text-xs font-bold transition-all text-slate-400';
+            fundChart.data.datasets[0].data = dataRisky;
+            fundChart.data.datasets[0].backgroundColor = ['#e11d48', '#e2e8f0', '#94a3b8'];
+            fundChart.update();
+            document.getElementById('funding-insight').className = 'w-full md:w-1/2 bg-rose-50 p-6 rounded-xl text-sm border border-rose-100';
+            document.getElementById('funding-insight').innerHTML = '<h5 class="font-bold text-rose-900 mb-2 uppercase text-xs">Vulnerability Alert</h5><p class="text-slate-700 font-medium">95% Plan dependence is high-risk in the current reform environment.</p>';
+        };
+        document.getElementById('toggle-ideal').onclick = function() {
+            this.className = 'px-4 py-2 rounded-md text-xs font-bold transition-all bg-white shadow-sm';
+            document.getElementById('toggle-risky').className = 'px-4 py-2 rounded-md text-xs font-bold transition-all text-slate-400';
+            fundChart.data.datasets[0].data = dataIdeal;
+            fundChart.data.datasets[0].backgroundColor = ['#0d9488', '#0ea5e9', '#f59e0b'];
+            fundChart.update();
+            document.getElementById('funding-insight').className = 'w-full md:w-1/2 bg-teal-50 p-6 rounded-xl text-sm border border-teal-100';
+            document.getElementById('funding-insight').innerHTML = '<h5 class="font-bold text-teal-900 mb-2 uppercase text-xs">Resilient Model</h5><p class="text-slate-700 font-medium">Diversified revenue protects your business if NDIS eligibility criteria tighten.</p>';
+        };
+    </script>
+</body>
+</html>
